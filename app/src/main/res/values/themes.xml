@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.RpKeyboard" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#007AFF</item>
+        <item name="colorPrimaryDark">#0051D5</item>
+        <item name="colorAccent">#007AFF</item>
+    </style>
+</resources>

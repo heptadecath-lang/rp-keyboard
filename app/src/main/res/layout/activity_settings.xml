@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/howTo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="14sp" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:text="@string/gemini_key_label" android:textStyle="bold" />
+        <EditText android:id="@+id/geminiKey" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/gemini_key_hint" android:inputType="text" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="@string/claude_key_label" android:textStyle="bold" />
+        <EditText android:id="@+id/claudeKey" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/claude_key_hint" android:inputType="text" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="@string/provider_label" android:textStyle="bold" />
+        <Spinner android:id="@+id/providerSpinner" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="@string/model_label" android:textStyle="bold" />
+        <EditText android:id="@+id/geminiModel" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="gemini-3.8-flash" android:inputType="text" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="@string/style_label" android:textStyle="bold" />
+        <Spinner android:id="@+id/styleSpinner" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="@string/custom_style_label" android:textStyle="bold" />
+        <EditText android:id="@+id/customStyle" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="text" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="@string/typing_speed_label" android:textStyle="bold" />
+        <Spinner android:id="@+id/speedSpinner" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="@string/char_name_label" android:textStyle="bold" />
+        <EditText android:id="@+id/charName" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="text" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="@string/char_trait_label" android:textStyle="bold" />
+        <EditText android:id="@+id/charTrait" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="text" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:text="@string/char_world_label" android:textStyle="bold" />
+        <EditText android:id="@+id/charWorld" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="text" />
+
+        <Button android:id="@+id/saveButton" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:text="@string/save" />
+
+    </LinearLayout>
+</ScrollView>

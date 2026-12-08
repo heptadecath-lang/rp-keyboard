@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RP Keyboard</string>
+    <string name="settings_title">RP Keyboard — настройки</string>
+    <string name="gemini_key_label">Ключ Gemini (Google AI Studio, бесплатно)</string>
+    <string name="gemini_key_hint">AIza… — вставь ключ из aistudio.google.com</string>
+    <string name="claude_key_label">Ключ Claude Haiku (необязательно, на будущее)</string>
+    <string name="claude_key_hint">sk-ant-…</string>
+    <string name="provider_label">Провайдер ИИ</string>
+    <string name="model_label">Модель Gemini</string>
+    <string name="style_label">Стиль письма</string>
+    <string name="custom_style_label">Свой стиль (например: «пиши, как в Сталкере»)</string>
+    <string name="typing_speed_label">Скорость печати, как у человека</string>
+    <string name="char_name_label">Имя персонажа</string>
+    <string name="char_trait_label">Характер персонажа</string>
+    <string name="char_world_label">Мир / сеттинг</string>
+    <string name="save">Сохранить</string>
+    <string name="saved">Сохранено</string>
+    <string name="how_to_enable">Как включить клавиатуру: Настройки Android → Система → Язык и ввод → Экранная клавиатура → Управление клавиатурами → включи RP Keyboard. Затем в любом чате переключись на неё и жми ✦.</string>
+</resources>
