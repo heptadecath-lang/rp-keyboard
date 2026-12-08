@@ -16,5 +16,14 @@
     <string name="char_world_label">Мир / сеттинг</string>
     <string name="save">Сохранить</string>
     <string name="saved">Сохранено</string>
+    <string name="glass_label">Дизайн Liquid Glass (iOS 26)</string>
+    <string name="one_handed_label">Режим одной руки</string>
+    <string name="predictive_label">Предиктивный ряд подсказок</string>
+    <string name="autocorrect_label">Автокоррекция опечаток</string>
+    <string name="autocap_label">Автозаглавная после точки</string>
+    <string name="double_space_label">Двойной пробел = точка + пробел</string>
+    <string name="sound_label">Звук клавиш</string>
+    <string name="vibration_label">Вибрация клавиш</string>
+    <string name="replacements_label">Text Replacement (сокращение=фраза; …)</string>
     <string name="how_to_enable">Как включить клавиатуру: Настройки Android → Система → Язык и ввод → Экранная клавиатура → Управление клавиатурами → включи RP Keyboard. Затем в любом чате переключись на неё и жми ✦.</string>
 </resources>

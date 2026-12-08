@@ -3,13 +3,14 @@ package dev.rpkeyboard
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
-/** Экран настроек: ключи API, провайдер, модель, стиль, персонаж, скорость печати. */
+/** Экран настроек: ключи API, провайдер, модель, стиль, персонаж, скорость печати + шаги 1–4 (Liquid Glass, предиктив, фишки iOS). */
 class SettingsActivity : AppCompatActivity() {
 
     private lateinit var settings: Settings
@@ -26,6 +27,7 @@ class SettingsActivity : AppCompatActivity() {
         val charName = findViewById<EditText>(R.id.charName)
         val charTrait = findViewById<EditText>(R.id.charTrait)
         val charWorld = findViewById<EditText>(R.id.charWorld)
+        val replacements = findViewById<EditText>(R.id.textReplacements)
 
         val provider = findViewById<Spinner>(R.id.providerSpinner)
         provider.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item,
@@ -42,6 +44,25 @@ class SettingsActivity : AppCompatActivity() {
             listOf("Медленно", "Нормально", "Быстро"))
         speed.setSelection(settings.typingSpeed.ordinal)
 
+        // Шаг 1 — Liquid Glass.
+        val glass = findViewById<Spinner>(R.id.glassSpinner)
+        glass.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item,
+            listOf("Обычный (iOS)", "Tinted — с оттенком", "Clear — прозрачный"))
+        glass.setSelection(settings.glassMode.ordinal)
+
+        // Шаг 4 — режим одной руки.
+        val oneHanded = findViewById<Spinner>(R.id.oneHandedSpinner)
+        oneHanded.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item,
+            listOf("Выкл", "Слева", "Справа"))
+        oneHanded.setSelection(settings.oneHanded.ordinal)
+
+        val predictive = findViewById<CheckBox>(R.id.predictiveCheck)
+        val autoCorrect = findViewById<CheckBox>(R.id.autoCorrectCheck)
+        val autoCap = findViewById<CheckBox>(R.id.autoCapCheck)
+        val doubleSpace = findViewById<CheckBox>(R.id.doubleSpaceCheck)
+        val sound = findViewById<CheckBox>(R.id.soundCheck)
+        val vibration = findViewById<CheckBox>(R.id.vibrationCheck)
+
         geminiKey.setText(settings.geminiKey)
         claudeKey.setText(settings.claudeKey)
         model.setText(settings.geminiModel)
@@ -49,6 +70,13 @@ class SettingsActivity : AppCompatActivity() {
         charName.setText(settings.charName)
         charTrait.setText(settings.charTrait)
         charWorld.setText(settings.charWorld)
+        replacements.setText(settings.textReplacements)
+        predictive.isChecked = settings.predictiveEnabled
+        autoCorrect.isChecked = settings.autoCorrectEnabled
+        autoCap.isChecked = settings.autoCapitalizeEnabled
+        doubleSpace.isChecked = settings.doubleSpacePeriodEnabled
+        sound.isChecked = settings.soundEnabled
+        vibration.isChecked = settings.vibrationEnabled
         findViewById<TextView>(R.id.howTo).text = getString(R.string.how_to_enable)
 
         findViewById<Button>(R.id.saveButton).setOnClickListener {
@@ -62,6 +90,15 @@ class SettingsActivity : AppCompatActivity() {
             settings.charName = charName.text.toString()
             settings.charTrait = charTrait.text.toString()
             settings.charWorld = charWorld.text.toString()
+            settings.glassMode = Settings.GlassMode.values()[glass.selectedItemPosition]
+            settings.oneHanded = Settings.OneHanded.values()[oneHanded.selectedItemPosition]
+            settings.predictiveEnabled = predictive.isChecked
+            settings.autoCorrectEnabled = autoCorrect.isChecked
+            settings.autoCapitalizeEnabled = autoCap.isChecked
+            settings.doubleSpacePeriodEnabled = doubleSpace.isChecked
+            settings.soundEnabled = sound.isChecked
+            settings.vibrationEnabled = vibration.isChecked
+            settings.textReplacements = replacements.text.toString()
             Toast.makeText(this, R.string.saved, Toast.LENGTH_SHORT).show()
         }
     }

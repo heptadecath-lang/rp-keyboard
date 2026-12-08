@@ -18,6 +18,10 @@ class Settings(context: Context) {
         BOOKISH("Книжный", "книжный, литературный стиль, богатые описания, как в хорошем романе"),
         SIMPLE("Простой", "простой, живой, разговорный стиль, без пафоса")
     }
+    /** Шаг 1 — режимы Liquid Glass из iOS 26.1: Default / Tinted / Clear. */
+    enum class GlassMode { DEFAULT, TINTED, CLEAR }
+    /** Шаг 4 — режим одной руки, как у iOS. */
+    enum class OneHanded { OFF, LEFT, RIGHT }
 
     var geminiKey: String
         get() = prefs.getString(KEY_GEMINI, "") ?: ""
@@ -64,6 +68,48 @@ class Settings(context: Context) {
         get() = prefs.getString(KEY_WORLD, "") ?: ""
         set(v) = prefs.edit().putString(KEY_WORLD, v.trim()).apply()
 
+    // --- Шаг 1: Liquid Glass ---
+    var glassMode: GlassMode
+        get() = runCatching { GlassMode.valueOf(prefs.getString(KEY_GLASS, "DEFAULT") ?: "DEFAULT") }
+            .getOrDefault(GlassMode.DEFAULT)
+        set(v) = prefs.edit().putString(KEY_GLASS, v.name).apply()
+
+    // --- Шаг 2: предиктивный ряд ---
+    var predictiveEnabled: Boolean
+        get() = prefs.getBoolean(KEY_PREDICTIVE, true)
+        set(v) = prefs.edit().putBoolean(KEY_PREDICTIVE, v).apply()
+
+    // --- Шаг 4: фишки iOS ---
+    var autoCorrectEnabled: Boolean
+        get() = prefs.getBoolean(KEY_AUTOCORRECT, true)
+        set(v) = prefs.edit().putBoolean(KEY_AUTOCORRECT, v).apply()
+
+    var autoCapitalizeEnabled: Boolean
+        get() = prefs.getBoolean(KEY_AUTOCAP, true)
+        set(v) = prefs.edit().putBoolean(KEY_AUTOCAP, v).apply()
+
+    var doubleSpacePeriodEnabled: Boolean
+        get() = prefs.getBoolean(KEY_DOUBLE_SPACE, true)
+        set(v) = prefs.edit().putBoolean(KEY_DOUBLE_SPACE, v).apply()
+
+    var soundEnabled: Boolean
+        get() = prefs.getBoolean(KEY_SOUND, true)
+        set(v) = prefs.edit().putBoolean(KEY_SOUND, v).apply()
+
+    var vibrationEnabled: Boolean
+        get() = prefs.getBoolean(KEY_VIBRATION, true)
+        set(v) = prefs.edit().putBoolean(KEY_VIBRATION, v).apply()
+
+    var oneHanded: OneHanded
+        get() = runCatching { OneHanded.valueOf(prefs.getString(KEY_ONE_HANDED, "OFF") ?: "OFF") }
+            .getOrDefault(OneHanded.OFF)
+        set(v) = prefs.edit().putString(KEY_ONE_HANDED, v.name).apply()
+
+    /** Text Replacement: «сокр=фраза; сокр2=фраза2». */
+    var textReplacements: String
+        get() = prefs.getString(KEY_REPLACEMENTS, "") ?: ""
+        set(v) = prefs.edit().putString(KEY_REPLACEMENTS, v.trim()).apply()
+
     companion object {
         const val PREFS = "rp_keyboard_prefs"
         const val KEY_GEMINI = "gemini_key"
@@ -76,6 +122,15 @@ class Settings(context: Context) {
         const val KEY_CHAR_NAME = "char_name"
         const val KEY_CHAR_TRAIT = "char_trait"
         const val KEY_WORLD = "char_world"
+        const val KEY_GLASS = "glass_mode"
+        const val KEY_PREDICTIVE = "predictive_enabled"
+        const val KEY_AUTOCORRECT = "autocorrect_enabled"
+        const val KEY_AUTOCAP = "autocapitalize_enabled"
+        const val KEY_DOUBLE_SPACE = "double_space_period"
+        const val KEY_SOUND = "sound_enabled"
+        const val KEY_VIBRATION = "vibration_enabled"
+        const val KEY_ONE_HANDED = "one_handed"
+        const val KEY_REPLACEMENTS = "text_replacements"
         const val MODEL_FLASH = "gemini-3.8-flash"
         const val MODEL_FLASH_LITE = "gemini-3.5-flash-lite"
         const val MODEL_CLAUDE_HAIKU = "claude-haiku-5-5"

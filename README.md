@@ -1,6 +1,6 @@
 # RP Keyboard
 
-Системная Android-клавиатура для текстовых РП с ИИ. Дизайн — как у iOS-клавиатуры: светлая/тёмная тема, скруглённые клавиши (радиус ~8.5 dp, зазор 6 dp — по iOS UI Kit), белые буквенные клавиши, серые функциональные (Shift, Backspace, 123, язык, пробел, Enter).
+Системная Android-клавиатура для текстовых РП с ИИ. Дизайн — iOS 26 Liquid Glass: полупрозрачный фон, клавиши со скруглением 10dp, градиент-блик сверху, тень, режимы Default / Tinted / Clear (iOS 26.1), всплывающая увеличенная буква при нажатии (Character Preview).
 
 ## Что делает
 
@@ -12,6 +12,13 @@
 - **Стили письма:** мрачный, романтичный, дерзкий, спокойный, книжный, простой + свой стиль (свободное поле). Быстрый выбор стиля — прямо на клавиатуре (кнопка стиля циклически переключает).
 - **Персонаж:** имя, характер, мир/сеттинг — сохраняются локально и подставляются в промпт.
 - **РП-формат:** действия в `*звёздочках*`, мысли, эмоции, диалог.
+
+## Фишки iOS (шаги 1–4)
+
+- **Liquid Glass:** полупрозрачный фон, клавиши 10dp, блик, тень; режимы Default / Tinted / Clear в настройках; Character Preview — большая буква над клавишей при нажатии.
+- **Predictive Text:** ряд подсказок над клавиатурой (частые слова RU/EN + слова из текущего текста), тап вставляет слово; первая подсказка — inline-предсказание.
+- **QuickPath:** свайп по буквам без отрыва собирает слово (словарный декодер, без ML). **Пробел-трекпад:** удержание пробела 400 мс — движение пальца двигает курсор.
+- **Двойной пробел = ". "**, автокоррекция частых опечаток, автозаглавная после точки, **эмодзи-панель** (кнопка 😀), **диктация** (кнопка 🎤, SpeechRecognizer, нужен микрофон), **режим одной руки** (кнопка ⇄: выкл / слева / справа), **звук и вибрация** клавиш, **Text Replacement** (настройки: `сокр=фраза; сокр2=фраза2`).
 
 ## ИИ
 
@@ -30,7 +37,12 @@
 
 ## Структура
 
-- `app/src/main/java/dev/rpkeyboard/RpKeyboardService.kt` — InputMethodService, раскладки RU/EN/символы, iOS-дизайн, кнопка ИИ, печать.
+- `app/src/main/java/dev/rpkeyboard/RpKeyboardService.kt` — InputMethodService, раскладки RU/EN/символы, Liquid Glass, предиктив, QuickPath, трекпад, фишки iOS, кнопка ИИ, печать.
+- `app/src/main/java/dev/rpkeyboard/GlassTheme.kt` — Шаг 1: Liquid Glass (фон, клавиши, режимы Default/Tinted/Clear).
+- `app/src/main/java/dev/rpkeyboard/KeyPreview.kt` — Шаг 1: всплывающая увеличенная буква при нажатии.
+- `app/src/main/java/dev/rpkeyboard/Predictive.kt` — Шаг 2: предиктивный ряд, словарь RU/EN.
+- `app/src/main/java/dev/rpkeyboard/SwipeTyping.kt` — Шаг 3: QuickPath-декодер + трекпад пробела.
+- `app/src/main/java/dev/rpkeyboard/KeyboardExtras.kt` — Шаг 4: автокоррекция, Text Replacement, эмодзи-набор.
 - `app/src/main/java/dev/rpkeyboard/AiClient.kt` — Gemini (OpenAI-совместимый endpoint) + опционально Claude Haiku, `HttpURLConnection`, без лишних зависимостей.
 - `app/src/main/java/dev/rpkeyboard/PromptBuilder.kt` — системный промпт: РП-формат, пунктуация, минимум 8 слов в предложении, стиль, персонаж.
 - `app/src/main/java/dev/rpkeyboard/TextPostProcessor.kt` — постобработка пунктуации.
