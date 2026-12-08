@@ -145,18 +145,30 @@ class RpKeyboardService : InputMethodService() {
     private fun makeKey(label: String, isFunction: Boolean, dark: Boolean, weight: Float, onClick: () -> Unit): Button {
         return Button(this).apply {
             text = label
-            textSize = 20f
-            typeface = Typeface.DEFAULT
+            textSize = 22f
+            typeface = Typeface.create("sans-serif", Typeface.NORMAL)
             setTextColor(if (dark) Color.WHITE else Color.BLACK)
-            val bg = if (isFunction) {
+            val bgColor = if (isFunction) {
                 if (dark) Color.parseColor("#636366") else Color.parseColor("#ABADB2")
             } else {
-                if (dark) Color.parseColor("#3A3A3C") else Color.WHITE
+                if (dark) Color.parseColor("#7A7A7E") else Color.WHITE
             }
-            setBackgroundColor(bg)
-            val params = LinearLayout.LayoutParams(0, dp(48), weight)
-            params.setMargins(dp(3), dp(4), dp(3), dp(4))
+            // iOS: скруглённые клавиши ~6dp, без прямоугольных углов, с лёгкой тенью.
+            background = android.graphics.drawable.GradientDrawable().apply {
+                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                cornerRadius = dp(6).toFloat()
+                setColor(bgColor)
+                if (!isFunction && !dark) {
+                    // тонкая тень-подложка светлой клавиши, как у iOS
+                    setStroke(dp(1), Color.parseColor("#00000000"))
+                }
+            }
+            elevation = if (dark) 0f else dp(1).toFloat()
+            stateListAnimator = null
+            val params = LinearLayout.LayoutParams(0, dp(46), weight)
+            params.setMargins(dp(3), dp(5), dp(3), dp(5))
             layoutParams = params
+            setPadding(0, 0, 0, dp(2))
             setOnClickListener { onClick() }
         }
     }
